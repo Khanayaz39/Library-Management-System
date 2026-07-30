@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Us - Get in touch with our Library Management System support team. Submit a support ticket or reach us via email and phone.">
+  <title>Contact Us - LibraryManagement</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="contactus-navbar">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-icon">📚</span>
+      LibraryManagement
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="books.html" id="nav-books">Books</a></li>
+      <li><a href="students.html" id="nav-students">Students</a></li>
+      <li><a href="librarians.html" id="nav-librarians">Librarians</a></li>
+      <li><a href="magazines.html" id="nav-magazines">Magazines</a></li>
+      <li><a href="newspapers.html" id="nav-newspapers">Newspapers</a></li>
+      <li><a href="aboutus.html" id="nav-aboutus">About Us</a></li>
+      <li><a href="contactus.html" class="active" id="nav-contactus">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content" style="display:flex;flex-direction:column;">
+    <div class="page-container">
+
+      <h1 class="page-title" id="contactus-heading">📬 Contact Us</h1>
+
+      <div id="flash-message"></div>
+
+      <!-- Contact Content -->
+      <div class="contact-content-container" id="contact-content">
+
+        <div class="contact-grid">
+
+          <!-- Contact Form Column -->
+          <div class="contact-form-section" id="contact-form-section">
+            <h2>Submit a Support Ticket</h2>
+            <p class="contact-subtitle">Have a question or need help? Fill out the form below and our team will get back to you within 24 hours.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name">Full Name</label>
+                <input type="text" id="contact-name" placeholder="Enter your full name">
+                <div class="validation-error" id="contact-name-error">Full name is required.</div>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" placeholder="Enter your email address">
+                <div class="validation-error" id="contact-email-error">A valid email address is required.</div>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" placeholder="Enter the subject">
+                <div class="validation-error" id="contact-subject-error">Subject is required.</div>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="4" placeholder="Type your message here..."></textarea>
+                <div class="validation-error" id="contact-message-error">Message is required.</div>
+              </div>
+              <div class="form-actions" style="justify-content:flex-start;">
+                <button type="submit" class="btn-primary" id="btn-submit-ticket">📩 Submit Ticket</button>
+                <button type="button" class="btn-secondary" onclick="document.getElementById('contact-form').reset(); clearAllErrors();">⊘ Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Info Column -->
+          <div class="contact-info-section" id="contact-info-section">
+
+            <div class="info-card" id="info-support">
+              <h4>🛟 Support Desk</h4>
+              <p>Have issues with broken links, missing inventory, or user accounts? Drop a message and our support admin panel team will reach out within 24 hours.</p>
+            </div>
+
+            <div class="info-card" id="info-email">
+              <h4>📧 Email</h4>
+              <p><a href="mailto:support@librarymanagement.com">support@librarymanagement.com</a></p>
+            </div>
+
+            <div class="info-card" id="info-phone">
+              <h4>📞 Phone</h4>
+              <p>+1 (555) 123-4567</p>
+              <p class="info-subtext">Mon - Fri, 9:00 AM - 6:00 PM</p>
+            </div>
+
+            <div class="info-card" id="info-address">
+              <h4>📍 Address</h4>
+              <p>123 Library Avenue</p>
+              <p>Knowledge City, KN 45678</p>
+            </div>
+
+            <div class="info-card" id="info-hours">
+              <h4>🕐 Working Hours</h4>
+              <div class="hours-grid">
+                <span>Monday - Friday</span><span>9:00 AM - 6:00 PM</span>
+                <span>Saturday</span><span>10:00 AM - 4:00 PM</span>
+                <span>Sunday</span><span>Closed</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Submitted Tickets Table -->
+        <div class="tickets-section" id="tickets-section">
+          <h2>Your Submitted Tickets</h2>
+          <table class="books-table" id="tickets-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-tbody"></tbody>
+          </table>
+          <div class="pagination-container" id="pagination-container"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="footer-simple" id="contactus-footer">
+      &copy; 2026 - LibraryManagement. All rights reserved.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // ===== Contact Page Logic =====
+    const TICKETS_KEY = 'lms_tickets';
+    let currentPage = 1;
+    const PAGE_SIZE = 5;
+
+    function getAllTickets() {
+      const data = localStorage.getItem(TICKETS_KEY);
+      return data ? JSON.parse(data) : [];
+    }
+
+    function addTicket(ticket) {
+      const tickets = getAllTickets();
+      const maxId = tickets.length > 0 ? Math.max(...tickets.map(t => t.ticketId)) : 0;
+      ticket.ticketId = maxId + 1;
+      ticket.date = new Date().toISOString().substring(0, 10);
+      ticket.status = 'Open';
+      tickets.push(ticket);
+      localStorage.setItem(TICKETS_KEY, JSON.stringify(tickets));
+      return ticket;
+    }
+
+    function clearAllErrors() {
+      document.querySelectorAll('.validation-error').forEach(e => e.classList.remove('visible'));
+    }
+
+    function showFlash(message, type) {
+      const el = document.getElementById('flash-message');
+      const icon = type === 'success' ? '✅' : '❌';
+      el.innerHTML = `<div class="alert alert-${type}"><span class="alert-icon">${icon}</span> ${message} <button class="alert-close" onclick="this.parentElement.remove()">&times;</button></div>`;
+      setTimeout(() => { el.innerHTML = ''; }, 5000);
+    }
+
+    function renderTickets() {
+      const tickets = getAllTickets();
+      const section = document.getElementById('tickets-section');
+
+      if (tickets.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = 'block';
+
+      const paginated = paginateItems(tickets.reverse(), currentPage, PAGE_SIZE);
+      currentPage = paginated.currentPage;
+
+      const tbody = document.getElementById('tickets-tbody');
+      tbody.innerHTML = '';
+
+      paginated.items.forEach(ticket => {
+        const row = document.createElement('tr');
+        const statusBadge = ticket.status === 'Open'
+          ? '<span class="badge-borrowed">Open</span>'
+          : '<span class="badge-available">Resolved</span>';
+        row.innerHTML = `
+          <td>${ticket.ticketId}</td>
+          <td>${ticket.name}</td>
+          <td>${ticket.email}</td>
+          <td>${ticket.subject}</td>
+          <td>${ticket.date}</td>
+          <td>${statusBadge}</td>`;
+        tbody.appendChild(row);
+      });
+
+      renderPagination('pagination-container', paginated.currentPage, paginated.totalPages, (page) => {
+        currentPage = page;
+        renderTickets();
+      });
+    }
+
+    // Form submission
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      if (!name) { document.getElementById('contact-name-error').classList.add('visible'); valid = false; }
+      else document.getElementById('contact-name-error').classList.remove('visible');
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('contact-email-error').classList.add('visible'); valid = false; }
+      else document.getElementById('contact-email-error').classList.remove('visible');
+
+      if (!subject) { document.getElementById('contact-subject-error').classList.add('visible'); valid = false; }
+      else document.getElementById('contact-subject-error').classList.remove('visible');
+
+      if (!message) { document.getElementById('contact-message-error').classList.add('visible'); valid = false; }
+      else document.getElementById('contact-message-error').classList.remove('visible');
+
+      if (!valid) return;
+
+      const ticket = addTicket({ name, email, subject, message });
+      document.getElementById('contact-form').reset();
+      clearAllErrors();
+      renderTickets();
+      showFlash(`Support ticket #${ticket.ticketId} submitted successfully! We'll get back to you soon.`, 'success');
+    });
+
+    document.addEventListener('DOMContentLoaded', renderTickets);
+  </script>
+
+</body>
+</html>

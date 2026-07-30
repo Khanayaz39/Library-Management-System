@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Students - View and manage all students in the library system.">
+  <title>Students - LMSystem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="students-navbar">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-icon">📚</span>
+      LibraryManagement
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="books.html" id="nav-books">Books</a></li>
+      <li><a href="students.html" class="active" id="nav-students">Students</a></li>
+      <li><a href="librarians.html" id="nav-librarians">Librarians</a></li>
+      <li><a href="magazines.html" id="nav-magazines">Magazines</a></li>
+      <li><a href="newspapers.html" id="nav-newspapers">Newspapers</a></li>
+      <li><a href="aboutus.html" id="nav-aboutus">About Us</a></li>
+      <li><a href="contactus.html" id="nav-contactus">Contact Us</a></li>
+      <li><a href="#" id="nav-add-student" onclick="openAddModal()">Add Student</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content" style="display:flex;flex-direction:column;">
+    <div class="page-container">
+
+      <div id="flash-message"></div>
+
+      <h1 class="page-title" id="students-heading">Students</h1>
+
+      <!-- Search Bar -->
+      <div class="search-bar" id="search-bar">
+        <input type="text" id="search-input" placeholder="Search by name or email..." />
+        <button class="btn-search" id="btn-search" onclick="doSearch()">Search</button>
+        <button class="btn-clear" id="btn-clear" onclick="clearSearch()">Clear</button>
+      </div>
+
+      <div class="search-info" id="search-info"></div>
+
+      <table class="books-table" id="students-table">
+        <thead>
+          <tr>
+            <th>StudentID</th>
+            <th>StudentName</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody"></tbody>
+      </table>
+
+      <div class="pagination-container" id="pagination-container"></div>
+
+      <button class="btn-add" id="btn-add-student" onclick="openAddModal()">Add New Student</button>
+    </div>
+
+    <footer class="footer-simple" id="students-footer">
+      &copy; 2026 - LibraryManagement. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Add Student Modal -->
+  <div class="modal-overlay" id="modal-add">
+    <div class="modal-card">
+      <div class="modal-header header-blue">👨‍🎓 Add New Student</div>
+      <div class="modal-body">
+        <form id="add-form" novalidate>
+          <div class="form-group">
+            <label for="add-name">Student Name</label>
+            <input type="text" id="add-name" placeholder="Enter student name">
+            <div class="validation-error" id="add-name-error">Student name is required.</div>
+          </div>
+          <div class="form-group">
+            <label for="add-email">Email</label>
+            <input type="email" id="add-email" placeholder="Enter email address">
+            <div class="validation-error" id="add-email-error">A valid email is required.</div>
+          </div>
+          <div class="form-group">
+            <label for="add-phone">Phone</label>
+            <input type="tel" id="add-phone" placeholder="Enter phone number">
+            <div class="validation-error" id="add-phone-error">Phone is required.</div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">⊕ Add Student</button>
+            <button type="button" class="btn-secondary" onclick="closeModal('modal-add')">⊘ Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div class="modal-overlay" id="modal-edit">
+    <div class="modal-card">
+      <div class="modal-header header-blue">✏️ Edit Student</div>
+      <div class="modal-body">
+        <form id="edit-form" novalidate>
+          <input type="hidden" id="edit-id">
+          <div class="form-group">
+            <label for="edit-name">Student Name</label>
+            <input type="text" id="edit-name" placeholder="Enter student name">
+            <div class="validation-error" id="edit-name-error">Student name is required.</div>
+          </div>
+          <div class="form-group">
+            <label for="edit-email">Email</label>
+            <input type="email" id="edit-email" placeholder="Enter email address">
+            <div class="validation-error" id="edit-email-error">A valid email is required.</div>
+          </div>
+          <div class="form-group">
+            <label for="edit-phone">Phone</label>
+            <input type="tel" id="edit-phone" placeholder="Enter phone number">
+            <div class="validation-error" id="edit-phone-error">Phone is required.</div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">💾 Save Changes</button>
+            <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">⊘ Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="modal-delete">
+    <div class="modal-card">
+      <div class="modal-header header-red">⚠ Confirm Delete</div>
+      <div class="modal-body">
+        <div class="delete-warning">
+          <h4>Are you sure you want to delete this student?</h4>
+          <p>Once deleted, this action cannot be undone.</p>
+        </div>
+        <div id="delete-details">
+          <div class="detail-row"><span class="detail-label">Name:</span><span class="detail-value" id="del-name"></span></div>
+          <div class="detail-row"><span class="detail-label">Email:</span><span class="detail-value" id="del-email"></span></div>
+          <div class="detail-row"><span class="detail-label">Phone:</span><span class="detail-value" id="del-phone"></span></div>
+        </div>
+        <input type="hidden" id="del-id">
+        <div class="form-actions">
+          <button type="button" class="btn-danger" onclick="confirmDelete()">🗑 Delete</button>
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-delete')">⊘ Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    let currentSearchQuery = '';
+    let currentPage = 1;
+    const PAGE_SIZE = 5;
+
+    function renderItems() {
+      let items = getAllStudents();
+      if (currentSearchQuery) {
+        items = searchItems(items, currentSearchQuery, ['studentName', 'email']);
+      }
+
+      const searchInfo = document.getElementById('search-info');
+      const clearBtn = document.getElementById('btn-clear');
+      if (currentSearchQuery) {
+        searchInfo.textContent = `Showing results for "${currentSearchQuery}" (${items.length} found)`;
+        clearBtn.classList.add('visible');
+      } else {
+        searchInfo.textContent = '';
+        clearBtn.classList.remove('visible');
+      }
+
+      const paginated = paginateItems(items, currentPage, PAGE_SIZE);
+      currentPage = paginated.currentPage;
+
+      const tbody = document.getElementById('students-tbody');
+      tbody.innerHTML = '';
+
+      if (paginated.items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#888;">No student records found matching the criteria.</td></tr>';
+        document.getElementById('pagination-container').innerHTML = '';
+        return;
+      }
+
+      paginated.items.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.studentId}</td>
+          <td>${item.studentName}</td>
+          <td>${item.email}</td>
+          <td>${item.phone}</td>
+          <td>
+            <div class="actions">
+              <button class="btn-action btn-edit" onclick="openEditModal(${item.studentId})">Edit</button>
+              <button class="btn-action btn-delete" onclick="openDeleteModal(${item.studentId})">Delete</button>
+            </div>
+          </td>`;
+        tbody.appendChild(row);
+      });
+
+      renderPagination('pagination-container', paginated.currentPage, paginated.totalPages, (page) => {
+        currentPage = page;
+        renderItems();
+      });
+    }
+
+    function doSearch() {
+      currentSearchQuery = document.getElementById('search-input').value.trim();
+      currentPage = 1;
+      renderItems();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      currentSearchQuery = '';
+      currentPage = 1;
+      renderItems();
+    }
+
+    document.getElementById('search-input').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+    });
+
+    // Modal helpers
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+      document.querySelectorAll(`#${id} .validation-error`).forEach(e => e.classList.remove('visible'));
+    }
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay.id); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m.id));
+    });
+
+    function showFlash(message, type) {
+      const el = document.getElementById('flash-message');
+      const icon = type === 'success' ? '✅' : '❌';
+      el.innerHTML = `<div class="alert alert-${type}"><span class="alert-icon">${icon}</span> ${message} <button class="alert-close" onclick="this.parentElement.remove()">&times;</button></div>`;
+      setTimeout(() => { el.innerHTML = ''; }, 5000);
+    }
+
+    // ADD
+    function openAddModal() {
+      document.getElementById('add-form').reset();
+      openModal('modal-add');
+    }
+
+    document.getElementById('add-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      const name = document.getElementById('add-name').value.trim();
+      const email = document.getElementById('add-email').value.trim();
+      const phone = document.getElementById('add-phone').value.trim();
+
+      if (!name) { document.getElementById('add-name-error').classList.add('visible'); valid = false; }
+      else document.getElementById('add-name-error').classList.remove('visible');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('add-email-error').classList.add('visible'); valid = false; }
+      else document.getElementById('add-email-error').classList.remove('visible');
+      if (!phone) { document.getElementById('add-phone-error').classList.add('visible'); valid = false; }
+      else document.getElementById('add-phone-error').classList.remove('visible');
+
+      if (!valid) return;
+
+      const item = addStudent({ studentName: name, email, phone });
+      closeModal('modal-add');
+      renderItems();
+      showFlash(`Successfully added the student: ${item.studentName}.`, 'success');
+    });
+
+    // EDIT
+    function openEditModal(id) {
+      const item = getStudentById(id);
+      if (!item) return;
+      document.getElementById('edit-id').value = item.studentId;
+      document.getElementById('edit-name').value = item.studentName;
+      document.getElementById('edit-email').value = item.email;
+      document.getElementById('edit-phone').value = item.phone;
+      openModal('modal-edit');
+    }
+
+    document.getElementById('edit-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      const name = document.getElementById('edit-name').value.trim();
+      const email = document.getElementById('edit-email').value.trim();
+      const phone = document.getElementById('edit-phone').value.trim();
+
+      if (!name) { document.getElementById('edit-name-error').classList.add('visible'); valid = false; }
+      else document.getElementById('edit-name-error').classList.remove('visible');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('edit-email-error').classList.add('visible'); valid = false; }
+      else document.getElementById('edit-email-error').classList.remove('visible');
+      if (!phone) { document.getElementById('edit-phone-error').classList.add('visible'); valid = false; }
+      else document.getElementById('edit-phone-error').classList.remove('visible');
+
+      if (!valid) return;
+
+      const id = document.getElementById('edit-id').value;
+      updateStudent(id, { studentName: name, email, phone });
+      closeModal('modal-edit');
+      renderItems();
+      showFlash(`Successfully updated the student: ${name}.`, 'success');
+    });
+
+    // DELETE
+    function openDeleteModal(id) {
+      const item = getStudentById(id);
+      if (!item) return;
+      document.getElementById('del-id').value = item.studentId;
+      document.getElementById('del-name').textContent = item.studentName;
+      document.getElementById('del-email').textContent = item.email;
+      document.getElementById('del-phone').textContent = item.phone;
+      openModal('modal-delete');
+    }
+
+    function confirmDelete() {
+      const id = document.getElementById('del-id').value;
+      const item = getStudentById(id);
+      deleteStudent(id);
+      closeModal('modal-delete');
+      renderItems();
+      showFlash(`Successfully deleted the student: ${item ? item.studentName : ''}.`, 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderItems);
+  </script>
+
+</body>
+</html>

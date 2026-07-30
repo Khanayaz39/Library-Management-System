@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Library Management System - Manage your library's books, magazines, newspapers, students and librarians efficiently.">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="main-navbar">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-icon">📚</span>
+      Library Management
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="active" id="nav-home">Home</a></li>
+      <li><a href="books.html" id="nav-books">Books</a></li>
+      <li><a href="students.html" id="nav-students">Students</a></li>
+      <li><a href="librarians.html" id="nav-librarians">Librarians</a></li>
+      <li><a href="magazines.html" id="nav-magazines">Magazines</a></li>
+      <li><a href="newspapers.html" id="nav-newspapers">Newspapers</a></li>
+      <li><a href="aboutus.html" id="nav-aboutus">About Us</a></li>
+      <li><a href="contactus.html" id="nav-contactus">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-icon">📖</div>
+      <h1>Library Management System</h1>
+      <div class="hero-underline"></div>
+      <p>Manage your library's books, magazines, newspapers, students and librarians efficiently.</p>
+    </section>
+
+    <!-- Dashboard Cards -->
+    <section class="dashboard-section" id="dashboard">
+      <h2>Quick Overview</h2>
+      <div class="dashboard-grid" id="dashboard-grid">
+
+        <a href="books.html" class="dashboard-card dash-books" id="card-books">
+          <div class="dash-icon">📖</div>
+          <div class="dash-count" id="count-books">0</div>
+          <div class="dash-label">Total Books</div>
+        </a>
+
+        <a href="magazines.html" class="dashboard-card dash-magazines" id="card-magazines">
+          <div class="dash-icon">📰</div>
+          <div class="dash-count" id="count-magazines">0</div>
+          <div class="dash-label">Total Magazines</div>
+        </a>
+
+        <a href="newspapers.html" class="dashboard-card dash-newspapers" id="card-newspapers">
+          <div class="dash-icon">🗞️</div>
+          <div class="dash-count" id="count-newspapers">0</div>
+          <div class="dash-label">Total Newspapers</div>
+        </a>
+
+        <a href="students.html" class="dashboard-card dash-students" id="card-students">
+          <div class="dash-icon">👨‍🎓</div>
+          <div class="dash-count" id="count-students">0</div>
+          <div class="dash-label">Total Students</div>
+        </a>
+
+        <a href="librarians.html" class="dashboard-card dash-librarians" id="card-librarians">
+          <div class="dash-icon">👨‍💼</div>
+          <div class="dash-count" id="count-librarians">0</div>
+          <div class="dash-label">Total Librarians</div>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" id="main-footer">
+    &copy; 2026 - Library Management System
+    <span class="footer-icon">📚</span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const counts = getDashboardCounts();
+      document.getElementById('count-books').textContent = counts.books;
+      document.getElementById('count-magazines').textContent = counts.magazines;
+      document.getElementById('count-newspapers').textContent = counts.newspapers;
+      document.getElementById('count-students').textContent = counts.students;
+      document.getElementById('count-librarians').textContent = counts.librarians;
+    });
+  </script>
+</body>
+</html>

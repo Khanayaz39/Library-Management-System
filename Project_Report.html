@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System - IEEE Project Report</title>
+  <style>
+    /* ===== Print-Optimized IEEE Report Styling ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Courier+Prime&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      color: #000;
+      background: #fff;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 20mm 25mm;
+    }
+
+    /* ===== Front/Title Page ===== */
+    .title-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      text-align: center;
+      page-break-after: always;
+      border: 3px double #000;
+      padding: 40px 30px;
+      margin-bottom: 20px;
+    }
+
+    .title-page .project-title {
+      font-size: 28pt;
+      font-weight: bold;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .title-page .project-subtitle {
+      font-size: 14pt;
+      font-style: italic;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .title-page .report-type {
+      font-size: 16pt;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .title-page .submission-text {
+      font-size: 11pt;
+      font-style: italic;
+      color: #444;
+      margin-bottom: 50px;
+      max-width: 400px;
+    }
+
+    .title-page .divider {
+      width: 60%;
+      height: 2px;
+      background: #000;
+      margin: 20px auto;
+    }
+
+    .title-page .divider-thin {
+      width: 40%;
+      height: 1px;
+      background: #666;
+      margin: 15px auto;
+    }
+
+    .title-page .student-info {
+      margin: 30px 0;
+    }
+
+    .title-page .student-info .label {
+      font-size: 11pt;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .title-page .student-info .name {
+      font-size: 18pt;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .title-page .student-info .reg-no {
+      font-size: 13pt;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .title-page .github-section {
+      margin-top: 30px;
+      padding: 15px 30px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      background: #f9f9f9;
+    }
+
+    .title-page .github-section .gh-label {
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .title-page .github-section a {
+      font-size: 11pt;
+      color: #0066cc;
+      word-break: break-all;
+    }
+
+    .title-page .date {
+      font-size: 13pt;
+      margin-top: 40px;
+      font-weight: bold;
+    }
+
+    /* ===== Table of Contents ===== */
+    .toc-page {
+      page-break-after: always;
+      margin-bottom: 40px;
+    }
+
+    .toc-page h2 {
+      text-align: center;
+      font-size: 18pt;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .toc-list li {
+      padding: 6px 0;
+      border-bottom: 1px dotted #ccc;
+      font-size: 12pt;
+    }
+
+    .toc-list li.toc-main {
+      font-weight: bold;
+      font-size: 12pt;
+      padding-top: 10px;
+    }
+
+    .toc-list li.toc-sub {
+      padding-left: 30px;
+      font-weight: normal;
+      font-size: 11pt;
+    }
+
+    .toc-num {
+      display: inline-block;
+      min-width: 50px;
+    }
+
+    /* ===== Section Headers ===== */
+    h1.section-title {
+      font-size: 16pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 6px;
+      margin: 35px 0 18px;
+      page-break-after: avoid;
+    }
+
+    h2.subsection-title {
+      font-size: 13pt;
+      font-weight: bold;
+      margin: 24px 0 12px;
+      page-break-after: avoid;
+    }
+
+    h3.subsubsection-title {
+      font-size: 12pt;
+      font-weight: bold;
+      font-style: italic;
+      margin: 18px 0 10px;
+      page-break-after: avoid;
+    }
+
+    /* ===== Body Text ===== */
+    p {
+      text-align: justify;
+      margin-bottom: 12px;
+      text-indent: 0;
+    }
+
+    .abstract-text {
+      margin-bottom: 16px;
+    }
+
+    .keywords {
+      font-style: italic;
+      margin-top: 12px;
+    }
+
+    .keywords strong {
+      font-style: normal;
+    }
+
+    /* ===== Lists ===== */
+    ul, ol {
+      margin: 10px 0 14px 30px;
+    }
+
+    ul li, ol li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+
+    /* ===== Tables ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+
+    table th, table td {
+      border: 1px solid #333;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table th {
+      background: #e8e8e8;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 9pt;
+      letter-spacing: 0.5px;
+    }
+
+    table caption {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 10pt;
+      text-align: center;
+    }
+
+    /* ===== Code / File Structure ===== */
+    .file-structure {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      padding: 14px 18px;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 10pt;
+      line-height: 1.7;
+      margin: 14px 0 20px;
+      white-space: pre;
+      page-break-inside: avoid;
+    }
+
+    /* ===== Figures ===== */
+    .figure-container {
+      text-align: center;
+      margin: 20px 0;
+      page-break-inside: avoid;
+    }
+
+    .figure-caption {
+      font-size: 10pt;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    /* ===== Note boxes ===== */
+    .note-box {
+      background: #f0f4ff;
+      border-left: 4px solid #3366cc;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 11pt;
+    }
+
+    /* ===== References ===== */
+    .references ol {
+      margin-left: 20px;
+    }
+
+    .references li {
+      margin-bottom: 10px;
+      font-size: 11pt;
+      text-align: justify;
+    }
+
+    /* ===== Page Break Utility ===== */
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* ===== Footer ===== */
+    .report-footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 2px solid #000;
+      font-size: 10pt;
+    }
+
+    /* ===== Print Styles ===== */
+    @media print {
+      body {
+        padding: 0;
+        max-width: 100%;
+        font-size: 11pt;
+      }
+
+      .title-page {
+        min-height: 100vh;
+        margin-bottom: 0;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      h1.section-title {
+        page-break-after: avoid;
+      }
+
+      table {
+        page-break-inside: avoid;
+      }
+
+      @page {
+        margin: 20mm 25mm;
+        size: A4;
+      }
+    }
+
+    /* Status badges in test table */
+    .pass { color: #008000; font-weight: bold; }
+    .fail { color: #cc0000; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TITLE PAGE ==================== -->
+  <div class="title-page">
+    <div class="project-title">Library Management System</div>
+    <div class="project-subtitle">A Web-Based Application for Efficient Library Resource Management</div>
+
+    <div class="divider"></div>
+
+    <div class="report-type">Project Report</div>
+    <div class="submission-text">Submitted in partial fulfillment of the requirements for the academic project</div>
+
+    <div class="divider-thin"></div>
+
+    <div class="student-info">
+      <div class="label">Prepared By</div>
+      <div class="name">Himanshu Kesarwani</div>
+      <div class="reg-no">Registration Number: 23BCY100444</div>
+    </div>
+
+    <div class="github-section">
+      <div class="gh-label">GitHub Repository</div>
+      <a href="https://github.com/HimanshuK21444/library-management-system" target="_blank">https://github.com/HimanshuK21444/library-management-system</a>
+    </div>
+
+    <div class="date">July 2026</div>
+  </div>
+
+
+  <!-- ==================== TABLE OF CONTENTS ==================== -->
+  <div class="toc-page">
+    <h2>Table of Contents</h2>
+    <ul class="toc-list">
+      <li class="toc-main"><span class="toc-num">1.</span> Abstract</li>
+      <li class="toc-main"><span class="toc-num">2.</span> Introduction</li>
+      <li class="toc-sub"><span class="toc-num">2.1</span> Background</li>
+      <li class="toc-sub"><span class="toc-num">2.2</span> Problem Statement</li>
+      <li class="toc-sub"><span class="toc-num">2.3</span> Objectives</li>
+      <li class="toc-sub"><span class="toc-num">2.4</span> Scope</li>
+      <li class="toc-main"><span class="toc-num">3.</span> Literature Review</li>
+      <li class="toc-main"><span class="toc-num">4.</span> System Requirements</li>
+      <li class="toc-sub"><span class="toc-num">4.1</span> Functional Requirements</li>
+      <li class="toc-sub"><span class="toc-num">4.2</span> Non-Functional Requirements</li>
+      <li class="toc-sub"><span class="toc-num">4.3</span> Hardware Requirements</li>
+      <li class="toc-sub"><span class="toc-num">4.4</span> Software Requirements</li>
+      <li class="toc-main"><span class="toc-num">5.</span> System Design</li>
+      <li class="toc-sub"><span class="toc-num">5.1</span> System Architecture</li>
+      <li class="toc-sub"><span class="toc-num">5.2</span> Module Design</li>
+      <li class="toc-sub"><span class="toc-num">5.3</span> Data Flow Diagram</li>
+      <li class="toc-sub"><span class="toc-num">5.4</span> Entity Relationship Diagram</li>
+      <li class="toc-sub"><span class="toc-num">5.5</span> Use Case Diagram</li>
+      <li class="toc-sub"><span class="toc-num">5.6</span> User Interface Design</li>
+      <li class="toc-main"><span class="toc-num">6.</span> Implementation</li>
+      <li class="toc-sub"><span class="toc-num">6.1</span> Technology Stack</li>
+      <li class="toc-sub"><span class="toc-num">6.2</span> Project Structure</li>
+      <li class="toc-sub"><span class="toc-num">6.3</span> Module Implementation Details</li>
+      <li class="toc-sub"><span class="toc-num">6.4</span> Data Storage Strategy</li>
+      <li class="toc-main"><span class="toc-num">7.</span> Testing</li>
+      <li class="toc-sub"><span class="toc-num">7.1</span> Testing Methodology</li>
+      <li class="toc-sub"><span class="toc-num">7.2</span> Test Cases</li>
+      <li class="toc-sub"><span class="toc-num">7.3</span> Test Results</li>
+      <li class="toc-main"><span class="toc-num">8.</span> Results and Discussion</li>
+      <li class="toc-main"><span class="toc-num">9.</span> Conclusion and Future Work</li>
+      <li class="toc-sub"><span class="toc-num">9.1</span> Conclusion</li>
+      <li class="toc-sub"><span class="toc-num">9.2</span> Limitations</li>
+      <li class="toc-sub"><span class="toc-num">9.3</span> Future Enhancements</li>
+      <li class="toc-main"><span class="toc-num">10.</span> References</li>
+    </ul>
+  </div>
+
+
+  <!-- ==================== 1. ABSTRACT ==================== -->
+  <h1 class="section-title">1. Abstract</h1>
+
+  <p class="abstract-text">This report presents the design, development, and implementation of a <strong>Library Management System (LMS)</strong> — a comprehensive web-based application built to simplify and streamline the management of library resources. The system provides an intuitive, modern interface for managing books, students, librarians, magazines, and newspapers. Core functionalities include full CRUD (Create, Read, Update, Delete) operations across all modules, a book borrowing and return workflow with real-time availability tracking, multi-field search with pagination, a real-time dashboard with resource counts, and an integrated contact/support ticket system.</p>
+
+  <p class="abstract-text">The application is developed using vanilla HTML5, CSS3, and JavaScript with browser localStorage as the persistence layer, making it a lightweight, framework-free, and dependency-free solution that runs entirely on the client side. The system demonstrates how modern web technologies can deliver a feature-rich library management solution without the overhead of server-side infrastructure, making it ideal for small to medium-scale libraries and educational environments.</p>
+
+  <p class="keywords"><strong>Keywords:</strong> Library Management System, Web Application, CRUD Operations, localStorage, HTML5, CSS3, JavaScript, Client-Side Application, Borrowing System, Dashboard.</p>
+
+
+  <!-- ==================== 2. INTRODUCTION ==================== -->
+  <h1 class="section-title">2. Introduction</h1>
+
+  <h2 class="subsection-title">2.1 Background</h2>
+
+  <p>Libraries serve as the backbone of educational institutions, providing students and faculty with access to a wide range of knowledge resources including books, periodicals, magazines, and newspapers. The efficient management of these resources is essential for ensuring seamless access and optimal utilization. Traditional library management systems often rely on manual record-keeping or complex server-based software, which can be resource-intensive and difficult to deploy in smaller institutions.</p>
+
+  <p>With the rapid advancement of web technologies, it has become feasible to build fully functional management systems that operate entirely within a web browser. Modern HTML5 APIs such as <em>localStorage</em> provide persistent data storage capabilities, while CSS3 enables the creation of visually rich, responsive user interfaces. JavaScript, as the programming language of the web, provides the computational logic needed to power interactive applications.</p>
+
+  <p>This project leverages these technologies to create a Library Management System that is lightweight, easy to deploy, and requires no server infrastructure — while still offering a comprehensive feature set comparable to traditional systems.</p>
+
+  <h2 class="subsection-title">2.2 Problem Statement</h2>
+
+  <p>Many small to medium-scale libraries, particularly in educational institutions, face challenges in managing their resources efficiently. Common issues include:</p>
+
+  <ul>
+    <li><strong>Manual Record Keeping:</strong> Paper-based systems are error-prone, slow, and difficult to search or update.</li>
+    <li><strong>High Cost of Existing Solutions:</strong> Commercial library management software often involves expensive licensing fees, server infrastructure, and specialized IT support.</li>
+    <li><strong>Complexity of Deployment:</strong> Server-based systems require database configuration, hosting, and ongoing maintenance.</li>
+    <li><strong>Lack of Real-Time Tracking:</strong> Manual systems cannot provide instant updates on book availability, borrowing status, or resource counts.</li>
+    <li><strong>Poor User Experience:</strong> Legacy systems often have outdated interfaces that are not intuitive, leading to reduced adoption and productivity.</li>
+  </ul>
+
+  <p>There is a need for a simple, cost-effective, and easy-to-deploy library management solution that provides essential management features with a modern, user-friendly interface.</p>
+
+  <h2 class="subsection-title">2.3 Objectives</h2>
+
+  <p>The primary objectives of this project are:</p>
+
+  <ol>
+    <li>To design and develop a web-based Library Management System that provides comprehensive resource management capabilities.</li>
+    <li>To implement full CRUD operations for books, students, librarians, magazines, and newspapers.</li>
+    <li>To develop a book borrowing and return workflow with real-time availability tracking.</li>
+    <li>To create an interactive dashboard providing a quick overview of all library resources.</li>
+    <li>To implement search and pagination functionalities for efficient data navigation.</li>
+    <li>To build a contact/support ticket system for user assistance.</li>
+    <li>To deliver a responsive, modern, and aesthetically pleasing user interface using glassmorphic design principles.</li>
+    <li>To ensure the system is lightweight, framework-free, and deployable without server infrastructure.</li>
+  </ol>
+
+  <h2 class="subsection-title">2.4 Scope</h2>
+
+  <p><strong>In Scope:</strong></p>
+  <ul>
+    <li>Management of five resource categories: Books, Students, Librarians, Magazines, and Newspapers.</li>
+    <li>Book borrowing and return operations with borrower details tracking.</li>
+    <li>Dashboard with real-time resource counts.</li>
+    <li>Search functionality across all modules.</li>
+    <li>Pagination for large datasets.</li>
+    <li>Contact page with support ticket submission and tracking.</li>
+    <li>About Us page with system information.</li>
+    <li>Client-side data persistence using browser localStorage.</li>
+  </ul>
+
+  <p><strong>Out of Scope:</strong></p>
+  <ul>
+    <li>Multi-user authentication and role-based access control.</li>
+    <li>Server-side database integration (e.g., MySQL, MongoDB).</li>
+    <li>Fine calculation for overdue books.</li>
+    <li>Email notification system.</li>
+    <li>Mobile native application development.</li>
+  </ul>
+
+
+  <!-- ==================== 3. LITERATURE REVIEW ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title">3. Literature Review</h1>
+
+  <p>Library management is a well-studied domain in information systems literature. Several approaches have been proposed and implemented over the decades:</p>
+
+  <p><strong>Koha Open Source ILS</strong> [1] is one of the most widely used open-source Integrated Library Systems, offering a comprehensive feature set including cataloging, circulation, and patron management. However, it requires a LAMP/LEMP stack infrastructure, making it complex to deploy for smaller institutions.</p>
+
+  <p><strong>OPAC (Online Public Access Catalog)</strong> systems [2] have evolved significantly, enabling users to search and access library catalogs via web interfaces. Modern OPAC systems integrate with relational databases and provide advanced search features.</p>
+
+  <p><strong>Single Page Applications (SPAs)</strong> [3] have gained significant traction in web development. Frameworks like React, Angular, and Vue.js enable the creation of rich, interactive web applications. However, these introduce dependencies and build complexity that may not be necessary for simpler use cases.</p>
+
+  <p><strong>Progressive Web Applications (PWAs)</strong> [4] represent a newer paradigm where web applications can work offline and provide native-like experiences. The Web Storage API (localStorage and sessionStorage), as defined in the HTML5 specification [5], provides a simple key-value storage mechanism that enables client-side data persistence — a core feature leveraged in this project.</p>
+
+  <p><strong>Glassmorphism</strong> [6] is a modern UI design trend characterized by translucent, frosted-glass effects achieved through CSS backdrop-filter, semi-transparent backgrounds, and subtle borders. This design philosophy has been adopted in this project to create a premium, visually appealing user experience.</p>
+
+  <p>The present project builds upon these foundations by combining the simplicity of vanilla web technologies with modern design aesthetics, creating a system that is both functional and visually engaging without the overhead of external frameworks or server infrastructure.</p>
+
+
+  <!-- ==================== 4. SYSTEM REQUIREMENTS ==================== -->
+  <h1 class="section-title">4. System Requirements</h1>
+
+  <h2 class="subsection-title">4.1 Functional Requirements</h2>
+
+  <table>
+    <caption>Table 1: Functional Requirements</caption>
+    <thead>
+      <tr>
+        <th>Req. ID</th>
+        <th>Requirement</th>
+        <th>Description</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>FR-01</td><td>Book Management</td><td>Add, view, edit, and delete books with title, author, ISBN, and published date</td><td>High</td></tr>
+      <tr><td>FR-02</td><td>Student Management</td><td>Add, view, edit, and delete student records with name, email, and phone</td><td>High</td></tr>
+      <tr><td>FR-03</td><td>Librarian Management</td><td>Add, view, edit, and delete librarian records with name, age, and phone</td><td>High</td></tr>
+      <tr><td>FR-04</td><td>Magazine Management</td><td>Add, view, edit, and delete magazines with title, publisher, and publish date</td><td>Medium</td></tr>
+      <tr><td>FR-05</td><td>Newspaper Management</td><td>Add, view, edit, and delete newspapers with title, publisher, and publish date</td><td>Medium</td></tr>
+      <tr><td>FR-06</td><td>Book Borrowing</td><td>Borrow books with borrower name, email, and phone; mark book as unavailable</td><td>High</td></tr>
+      <tr><td>FR-07</td><td>Book Return</td><td>Return borrowed books; update availability status to available</td><td>High</td></tr>
+      <tr><td>FR-08</td><td>Dashboard</td><td>Display real-time counts of all resources (books, magazines, newspapers, students, librarians)</td><td>High</td></tr>
+      <tr><td>FR-09</td><td>Search</td><td>Multi-field search across all modules with case-insensitive matching</td><td>Medium</td></tr>
+      <tr><td>FR-10</td><td>Pagination</td><td>Paginate records with configurable page size (default 5 per page)</td><td>Medium</td></tr>
+      <tr><td>FR-11</td><td>Book Details</td><td>View detailed book information including cover visualization and borrow status</td><td>Low</td></tr>
+      <tr><td>FR-12</td><td>Contact/Support</td><td>Submit support tickets with name, email, subject, and message</td><td>Low</td></tr>
+      <tr><td>FR-13</td><td>Data Seeding</td><td>Initialize system with sample data on first use</td><td>Low</td></tr>
+      <tr><td>FR-14</td><td>Form Validation</td><td>Client-side validation with inline error messages for all input forms</td><td>High</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.2 Non-Functional Requirements</h2>
+
+  <table>
+    <caption>Table 2: Non-Functional Requirements</caption>
+    <thead>
+      <tr>
+        <th>Req. ID</th>
+        <th>Requirement</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>NFR-01</td><td>Performance</td><td>All page loads and operations should complete within 1 second</td></tr>
+      <tr><td>NFR-02</td><td>Usability</td><td>The interface should be intuitive and require no training for basic operations</td></tr>
+      <tr><td>NFR-03</td><td>Compatibility</td><td>The application should work on modern browsers (Chrome, Firefox, Edge, Safari)</td></tr>
+      <tr><td>NFR-04</td><td>Responsiveness</td><td>The UI should adapt to different screen sizes and viewport widths</td></tr>
+      <tr><td>NFR-05</td><td>Reliability</td><td>Data should persist across browser sessions via localStorage</td></tr>
+      <tr><td>NFR-06</td><td>Maintainability</td><td>Code should be modular, well-commented, and easy to extend</td></tr>
+      <tr><td>NFR-07</td><td>Accessibility</td><td>The application should use semantic HTML and ARIA attributes where applicable</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.3 Hardware Requirements</h2>
+
+  <table>
+    <caption>Table 3: Hardware Requirements</caption>
+    <thead><tr><th>Component</th><th>Minimum Requirement</th></tr></thead>
+    <tbody>
+      <tr><td>Processor</td><td>Intel Core i3 or equivalent</td></tr>
+      <tr><td>RAM</td><td>2 GB</td></tr>
+      <tr><td>Storage</td><td>100 MB free disk space</td></tr>
+      <tr><td>Display</td><td>1024 × 768 resolution or higher</td></tr>
+      <tr><td>Network</td><td>Not required (runs offline)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.4 Software Requirements</h2>
+
+  <table>
+    <caption>Table 4: Software Requirements</caption>
+    <thead><tr><th>Software</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td>Operating System</td><td>Windows 7+, macOS 10.12+, Linux (any modern distro)</td></tr>
+      <tr><td>Web Browser</td><td>Google Chrome 80+, Mozilla Firefox 75+, Microsoft Edge 80+, Safari 13+</td></tr>
+      <tr><td>Text Editor/IDE</td><td>Any (VS Code, Sublime Text, Notepad++ — for development only)</td></tr>
+      <tr><td>Web Server</td><td>Optional (can open index.html directly; Live Server extension recommended for development)</td></tr>
+    </tbody>
+  </table>
+
+
+  <!-- ==================== 5. SYSTEM DESIGN ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title">5. System Design</h1>
+
+  <h2 class="subsection-title">5.1 System Architecture</h2>
+
+  <p>The Library Management System follows a <strong>client-side monolithic architecture</strong> where all application logic, data management, and presentation are handled within the user's web browser. The architecture consists of three primary layers:</p>
+
+  <ol>
+    <li><strong>Presentation Layer (View):</strong> HTML5 pages with CSS3 styling provide the user interface. Each module (Books, Students, Librarians, Magazines, Newspapers, Contact, About) is implemented as a separate HTML page with a consistent navigation structure.</li>
+    <li><strong>Application Logic Layer (Controller):</strong> JavaScript handles all business logic including CRUD operations, search and filtering, pagination, form validation, modal management, and data formatting. The centralized <em>app.js</em> file serves as the data access layer, while page-specific logic is embedded within each HTML file.</li>
+    <li><strong>Data Layer (Model):</strong> The Web Storage API (<em>localStorage</em>) serves as the persistent data store. Data is serialized as JSON strings and stored with distinct keys for each entity type.</li>
+  </ol>
+
+  <div class="figure-container">
+    <table style="width: 60%; margin: 0 auto; text-align: center;">
+      <tr><td style="background:#e3f2fd; padding:12px; font-weight:bold;">User (Web Browser)</td></tr>
+      <tr><td style="padding:4px;">&#8595;</td></tr>
+      <tr><td style="background:#bbdefb; padding:12px; font-weight:bold;">Presentation Layer — HTML5 + CSS3</td></tr>
+      <tr><td style="padding:4px;">&#8595;</td></tr>
+      <tr><td style="background:#90caf9; padding:12px; font-weight:bold;">Application Logic Layer — JavaScript (ES6+)</td></tr>
+      <tr><td style="padding:4px;">&#8595;</td></tr>
+      <tr><td style="background:#64b5f6; padding:12px; font-weight:bold; color:#fff;">Data Layer — localStorage API</td></tr>
+      <tr><td style="padding:4px;">&#8595;</td></tr>
+      <tr><td style="background:#42a5f5; padding:12px; font-weight:bold; color:#fff;">Browser Storage — Key-Value Pairs (JSON)</td></tr>
+    </table>
+    <div class="figure-caption">Fig. 1: System Architecture Diagram</div>
+  </div>
+
+  <h2 class="subsection-title">5.2 Module Design</h2>
+
+  <p>The system is organized into the following modules:</p>
+
+  <div class="figure-container">
+    <table style="width: 90%; margin: 0 auto; text-align: center;">
+      <tr>
+        <td colspan="8" style="background:#1a237e; color:#fff; padding:14px; font-weight:bold; font-size:13pt;">Library Management System</td>
+      </tr>
+      <tr>
+        <td style="background:#e8eaf6; padding:10px; font-weight:bold;">Home /<br>Dashboard</td>
+        <td style="background:#c5cae9; padding:10px; font-weight:bold;">Book<br>Management</td>
+        <td style="background:#e8eaf6; padding:10px; font-weight:bold;">Student<br>Management</td>
+        <td style="background:#c5cae9; padding:10px; font-weight:bold;">Librarian<br>Management</td>
+        <td style="background:#e8eaf6; padding:10px; font-weight:bold;">Magazine<br>Management</td>
+        <td style="background:#c5cae9; padding:10px; font-weight:bold;">Newspaper<br>Management</td>
+        <td style="background:#e8eaf6; padding:10px; font-weight:bold;">About Us</td>
+        <td style="background:#c5cae9; padding:10px; font-weight:bold;">Contact /<br>Support</td>
+      </tr>
+    </table>
+    <div class="figure-caption">Fig. 2: Module Design Overview</div>
+  </div>
+
+  <p>Each resource management module (Books, Students, Librarians, Magazines, Newspapers) provides CRUD operations and search with pagination. The Book Management module additionally includes the borrow/return workflow and a detailed view with a dynamically generated book cover.</p>
+
+
+  <h2 class="subsection-title">5.3 Data Flow Diagram</h2>
+
+  <h3 class="subsubsection-title">Level 0 — Context Diagram</h3>
+
+  <div class="figure-container">
+    <table style="width: 80%; margin: 0 auto; text-align: center;">
+      <tr>
+        <td style="background:#fff3e0; padding:14px; font-weight:bold; border: 2px solid #e65100; width:30%;">Library User / Admin</td>
+        <td style="padding: 8px; font-size: 16pt;">&#8596;<br><small>Manage Resources<br>Borrow/Return<br>Submit Tickets</small></td>
+        <td style="background:#e3f2fd; padding:14px; font-weight:bold; border: 2px solid #1565c0; width:30%;">Library Management System</td>
+        <td style="padding: 8px; font-size: 16pt;">&#8596;<br><small>Read/Write<br>JSON Data</small></td>
+        <td style="background:#e8f5e9; padding:14px; font-weight:bold; border: 2px solid #2e7d32; width:20%;">Browser localStorage</td>
+      </tr>
+    </table>
+    <div class="figure-caption">Fig. 3: Level 0 Context Diagram</div>
+  </div>
+
+  <h3 class="subsubsection-title">Level 1 — Detailed DFD</h3>
+
+  <p>The Level 1 Data Flow Diagram decomposes the system into nine processing units:</p>
+
+  <table>
+    <caption>Table 5: Level 1 DFD — Process Descriptions</caption>
+    <thead>
+      <tr><th>Process</th><th>Description</th><th>Data Store</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1.0 Book Management</td><td>Handles CRUD operations for books</td><td>D1: lms_books</td></tr>
+      <tr><td>2.0 Borrow Processing</td><td>Creates borrow records; updates book availability</td><td>D2: lms_borrow_records, D1</td></tr>
+      <tr><td>3.0 Return Processing</td><td>Processes returns; restores book availability</td><td>D2: lms_borrow_records, D1</td></tr>
+      <tr><td>4.0 Student Management</td><td>Handles CRUD operations for students</td><td>D3: lms_students</td></tr>
+      <tr><td>5.0 Librarian Management</td><td>Handles CRUD operations for librarians</td><td>D4: lms_librarians</td></tr>
+      <tr><td>6.0 Magazine Management</td><td>Handles CRUD operations for magazines</td><td>D5: lms_magazines</td></tr>
+      <tr><td>7.0 Newspaper Management</td><td>Handles CRUD operations for newspapers</td><td>D6: lms_newspapers</td></tr>
+      <tr><td>8.0 Contact Management</td><td>Handles support ticket creation and display</td><td>D7: lms_tickets</td></tr>
+      <tr><td>9.0 Dashboard</td><td>Reads counts from all data stores</td><td>D1–D6 (read-only)</td></tr>
+    </tbody>
+  </table>
+
+
+  <h2 class="subsection-title">5.4 Entity Relationship Diagram</h2>
+
+  <p>The system manages seven entities. The primary relationship is between <strong>Book</strong> and <strong>Borrow Record</strong> (one-to-many): a single book can have multiple borrow records over time, but at most one active (unreturned) borrow record at any given time.</p>
+
+  <table>
+    <caption>Table 6: Entity Attributes</caption>
+    <thead>
+      <tr><th>Entity</th><th>Primary Key</th><th>Attributes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Book</td><td>bookId</td><td>title, author, isbn, publishedDate, isAvailable</td></tr>
+      <tr><td>Student</td><td>studentId</td><td>studentName, email, phone</td></tr>
+      <tr><td>Librarian</td><td>librarianId</td><td>name, age, phone</td></tr>
+      <tr><td>Magazine</td><td>magazineId</td><td>title, publisher, publishDate</td></tr>
+      <tr><td>Newspaper</td><td>newspaperId</td><td>title, publisher, publishDate</td></tr>
+      <tr><td>Borrow Record</td><td>borrowRecordId</td><td>bookId (FK), borrowerName, borrowerEmail, phone, borrowDate, returnDate</td></tr>
+      <tr><td>Support Ticket</td><td>ticketId</td><td>name, email, subject, message, date, status</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure-container">
+    <table style="width:50%; margin:0 auto; text-align:center;">
+      <tr>
+        <td style="background:#e3f2fd; padding:12px; font-weight:bold; border:2px solid #1565c0;">BOOK<br><small>(bookId PK)</small></td>
+        <td style="padding:10px; font-size:11pt;">1 ——— ∞</td>
+        <td style="background:#fff3e0; padding:12px; font-weight:bold; border:2px solid #e65100;">BORROW_RECORD<br><small>(borrowRecordId PK, bookId FK)</small></td>
+      </tr>
+    </table>
+    <div class="figure-caption">Fig. 4: Entity Relationship Diagram — Primary Relationship</div>
+  </div>
+
+
+  <h2 class="subsection-title">5.5 Use Case Diagram</h2>
+
+  <p>The system supports a single actor type (User/Admin) who can perform the following use cases:</p>
+
+  <table>
+    <caption>Table 7: Use Cases</caption>
+    <thead><tr><th>Use Case ID</th><th>Use Case</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>UC-01</td><td>Manage Books</td><td>Add, edit, delete, and view books</td></tr>
+      <tr><td>UC-02</td><td>Borrow Book</td><td>Borrow an available book with borrower details</td></tr>
+      <tr><td>UC-03</td><td>Return Book</td><td>Return a borrowed book and restore availability</td></tr>
+      <tr><td>UC-04</td><td>View Book Details</td><td>View detailed information and generated cover</td></tr>
+      <tr><td>UC-05</td><td>Search Resources</td><td>Search across modules with keyword matching</td></tr>
+      <tr><td>UC-06</td><td>View Dashboard</td><td>View real-time resource counts on home page</td></tr>
+      <tr><td>UC-07</td><td>Manage Students</td><td>Add, edit, delete, and view students</td></tr>
+      <tr><td>UC-08</td><td>Manage Librarians</td><td>Add, edit, delete, and view librarians</td></tr>
+      <tr><td>UC-09</td><td>Manage Magazines</td><td>Add, edit, delete, and view magazines</td></tr>
+      <tr><td>UC-10</td><td>Manage Newspapers</td><td>Add, edit, delete, and view newspapers</td></tr>
+      <tr><td>UC-11</td><td>Submit Support Ticket</td><td>Submit a ticket via the contact form</td></tr>
+    </tbody>
+  </table>
+
+
+  <h2 class="subsection-title">5.6 User Interface Design</h2>
+
+  <p>The user interface is designed following the <strong>glassmorphism</strong> design paradigm, featuring:</p>
+
+  <ul>
+    <li><strong>Frosted Glass Panels:</strong> Semi-transparent backgrounds with <em>backdrop-filter: blur()</em> create a layered, depth-rich visual effect.</li>
+    <li><strong>Gradient Accents:</strong> Linear gradients are used on navigation indicators, buttons, and dashboard card borders for visual hierarchy.</li>
+    <li><strong>Smooth Animations:</strong> CSS keyframe animations (fadeUp, slideInRight, shake) provide visual feedback for page loads, alerts, and validation errors.</li>
+    <li><strong>Hover Micro-interactions:</strong> Interactive elements respond to hover with translateY, scale, and box-shadow transitions.</li>
+    <li><strong>Consistent Color Palette:</strong> An indigo-based primary color (#4f46e5) with emerald secondary (#10b981), amber accent (#f59e0b), and red danger (#ef4444).</li>
+    <li><strong>Typography:</strong> The 'Outfit' Google Font (weights 300–800) provides a clean, modern typographic foundation.</li>
+  </ul>
+
+  <table>
+    <caption>Table 8: Key Interface Components</caption>
+    <thead><tr><th>Page</th><th>Key UI Elements</th></tr></thead>
+    <tbody>
+      <tr><td>Home / Dashboard</td><td>Hero section with animated entry, glassmorphic stat cards with color-coded top borders, quick navigation links</td></tr>
+      <tr><td>Books List</td><td>Glassmorphic search bar, data table with row hover effects, action buttons (Details, Edit, Delete, Borrow/Return), pagination controls</td></tr>
+      <tr><td>Book Details Modal</td><td>Canvas-generated book cover, borrower information display, inline edit capability</td></tr>
+      <tr><td>Add/Edit Modals</td><td>Validated forms with animated error messages, gradient header bars</td></tr>
+      <tr><td>Delete Confirmation</td><td>Warning modal with full resource details, danger-styled confirm button</td></tr>
+      <tr><td>Students / Librarians / Magazines / Newspapers</td><td>Consistent list views with search, pagination, and CRUD actions</td></tr>
+      <tr><td>About Us</td><td>Welcome section, mission/vision/values cards grid, features list, technology badges</td></tr>
+      <tr><td>Contact Us</td><td>Split-layout with form and info cards, submitted tickets table with status badges</td></tr>
+    </tbody>
+  </table>
+
+
+  <!-- ==================== 6. IMPLEMENTATION ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title">6. Implementation</h1>
+
+  <h2 class="subsection-title">6.1 Technology Stack</h2>
+
+  <table>
+    <caption>Table 9: Technology Stack</caption>
+    <thead><tr><th>Technology</th><th>Version / Standard</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>HTML5</td><td>Living Standard</td><td>Document structure and semantic markup</td></tr>
+      <tr><td>CSS3</td><td>Level 3</td><td>Styling, layout (Flexbox, Grid), animations, glassmorphism effects</td></tr>
+      <tr><td>JavaScript</td><td>ES6+</td><td>Application logic, DOM manipulation, data management</td></tr>
+      <tr><td>Web Storage API</td><td>HTML5</td><td>Client-side data persistence via localStorage</td></tr>
+      <tr><td>Google Fonts</td><td>Outfit (Variable)</td><td>Typography</td></tr>
+      <tr><td>Canvas API</td><td>HTML5</td><td>Dynamic book cover generation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Note:</strong> The project is built entirely with vanilla web technologies — no external frameworks (React, Vue, Angular), no CSS preprocessors (SASS, LESS), no build tools (Webpack, Vite), and no package managers (npm, yarn). This ensures zero dependencies and maximum portability.
+  </div>
+
+  <h2 class="subsection-title">6.2 Project Structure</h2>
+
+  <div class="file-structure">Library-Management-System/
+│
+├── index.html              # Home page with dashboard
+├── books.html              # Books management page (CRUD + Borrow/Return)
+├── students.html           # Students management page (CRUD)
+├── librarians.html         # Librarians management page (CRUD)
+├── magazines.html          # Magazines management page (CRUD)
+├── newspapers.html         # Newspapers management page (CRUD)
+├── aboutus.html            # About Us informational page
+├── contactus.html          # Contact page with support ticket system
+├── style.css               # Global stylesheet (glassmorphic design system)
+├── app.js                  # Centralized data layer and shared utilities
+└── ImageShow.pdf           # Project reference/documentation</div>
+
+  <p><strong>File Roles:</strong></p>
+  <ul>
+    <li><strong>app.js</strong> — The centralized data access layer containing all CRUD functions, seed data definitions, search and pagination utilities, and database initialization logic. This file is loaded on every page.</li>
+    <li><strong>style.css</strong> — The global stylesheet implementing the complete glassmorphic design system including CSS variables, responsive layouts, component styles, and animations.</li>
+    <li><strong>Individual HTML pages</strong> — Each page contains its own page-specific JavaScript logic for rendering, modal management, and event handling.</li>
+  </ul>
+
+  <h2 class="subsection-title">6.3 Module Implementation Details</h2>
+
+  <h3 class="subsubsection-title">6.3.1 Book Management Module</h3>
+
+  <p>This is the most feature-rich module in the system, providing:</p>
+  <ul>
+    <li><strong>CRUD Operations:</strong> Users can add new books (title, author, ISBN, published date), edit existing book records, and delete books. Deleting a book also removes all associated borrow records.</li>
+    <li><strong>Borrow Workflow:</strong> When a user borrows a book, the system collects borrower name, email, and phone number, creates a borrow record with a timestamp, and marks the book as unavailable.</li>
+    <li><strong>Return Workflow:</strong> When a borrowed book is returned, the system updates the borrow record with a return date and marks the book as available again.</li>
+    <li><strong>Book Details View:</strong> A detailed modal displays book metadata alongside a dynamically generated book cover created using the HTML5 Canvas API with gradient backgrounds, decorative lines, and wrapped title text.</li>
+    <li><strong>Availability Tracking:</strong> Color-coded badges ("Available" in green, "Borrowed" in red) provide at-a-glance availability status.</li>
+  </ul>
+
+  <h3 class="subsubsection-title">6.3.2 Student, Librarian, Magazine, and Newspaper Modules</h3>
+
+  <p>These modules follow a consistent implementation pattern with Add, Edit, and Delete operations via modal dialogs, search functionality with real-time result filtering, pagination with 5 records per page, form validation, and flash messages for operation feedback.</p>
+
+  <table>
+    <caption>Table 10: Entity Fields by Module</caption>
+    <thead><tr><th>Module</th><th>Fields</th></tr></thead>
+    <tbody>
+      <tr><td>Students</td><td>Student ID (auto), Student Name, Email, Phone</td></tr>
+      <tr><td>Librarians</td><td>Librarian ID (auto), Name, Age, Phone</td></tr>
+      <tr><td>Magazines</td><td>Magazine ID (auto), Title, Publisher, Publish Date</td></tr>
+      <tr><td>Newspapers</td><td>Newspaper ID (auto), Title, Publisher, Publish Date</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsubsection-title">6.3.3 Dashboard Module</h3>
+
+  <p>The home page dashboard provides a real-time overview of all library resources through five interactive stat cards. Each card displays an emoji icon, the total count of records, a label, a clickable navigation link, and a color-coded gradient top border on hover. Counts are computed dynamically on page load by querying each data store.</p>
+
+  <h3 class="subsubsection-title">6.3.4 Contact/Support Module</h3>
+
+  <p>The contact page features a form for submitting support tickets with full name, email, subject, and message fields, along with client-side form validation and a tickets table showing previously submitted tickets with ticket ID, date, and status. Contact information cards display support email, phone number, physical address, and working hours.</p>
+
+  <h2 class="subsection-title">6.4 Data Storage Strategy</h2>
+
+  <p>The system uses the <strong>Web Storage API (localStorage)</strong> for data persistence:</p>
+
+  <table>
+    <caption>Table 11: localStorage Key Structure</caption>
+    <thead><tr><th>localStorage Key</th><th>Data Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>lms_books</td><td>JSON Array</td><td>All book records</td></tr>
+      <tr><td>lms_borrow_records</td><td>JSON Array</td><td>All borrow/return transaction records</td></tr>
+      <tr><td>lms_students</td><td>JSON Array</td><td>All student records</td></tr>
+      <tr><td>lms_librarians</td><td>JSON Array</td><td>All librarian records</td></tr>
+      <tr><td>lms_magazines</td><td>JSON Array</td><td>All magazine records</td></tr>
+      <tr><td>lms_newspapers</td><td>JSON Array</td><td>All newspaper records</td></tr>
+      <tr><td>lms_tickets</td><td>JSON Array</td><td>All support ticket records</td></tr>
+      <tr><td>lms_initialized_v2</td><td>Boolean String</td><td>Flag indicating whether seed data has been loaded</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Data Initialization:</strong> On the first visit, the system checks for the <em>lms_initialized_v2</em> flag. If absent, it populates all data stores with predefined seed data (8 books, 8 students, 6 librarians, 7 magazines, 7 newspapers) and sets the flag to prevent re-initialization on subsequent visits.</p>
+
+  <p><strong>ID Generation:</strong> Each module uses an auto-increment strategy where the new record's ID is calculated as <em>max(existing IDs) + 1</em>.</p>
+
+
+  <!-- ==================== 7. TESTING ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title">7. Testing</h1>
+
+  <h2 class="subsection-title">7.1 Testing Methodology</h2>
+
+  <p>The system was tested using <strong>manual functional testing</strong> and <strong>exploratory testing</strong> approaches. Each module was tested independently for CRUD operations, and integration testing was performed for the book borrowing and return workflow.</p>
+
+  <h2 class="subsection-title">7.2 Test Cases</h2>
+
+  <table>
+    <caption>Table 12: Test Cases and Results</caption>
+    <thead>
+      <tr>
+        <th>Test ID</th>
+        <th>Module</th>
+        <th>Test Scenario</th>
+        <th>Expected Output</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-01</td><td>Books</td><td>Add a new book with valid data</td><td>Book added; success flash message displayed</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-02</td><td>Books</td><td>Add a book with empty title</td><td>Validation error: "Title is required."</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-03</td><td>Books</td><td>Edit an existing book</td><td>Book updated; table reflects change</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-04</td><td>Books</td><td>Delete a book</td><td>Book removed from table; success message</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-05</td><td>Books</td><td>Borrow an available book</td><td>Status changes to "Borrowed"; record created</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-06</td><td>Books</td><td>Attempt to borrow an unavailable book</td><td>"Book Not Available" modal displayed</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-07</td><td>Books</td><td>Return a borrowed book</td><td>Status changes to "Available"; return date recorded</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-08</td><td>Books</td><td>Search books by title</td><td>Matching books shown in results</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-09</td><td>Books</td><td>Search books by author</td><td>Books by matching author shown</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-10</td><td>Books</td><td>Clear search results</td><td>All books displayed; search input cleared</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-11</td><td>Books</td><td>Pagination navigation</td><td>Correct page of books displayed</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-12</td><td>Students</td><td>Add a student with valid data</td><td>Student added; success flash message</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-13</td><td>Students</td><td>Add student with invalid email</td><td>Validation error displayed</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-14</td><td>Librarians</td><td>Delete a librarian</td><td>Librarian removed; success message</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-15</td><td>Magazines</td><td>Edit a magazine</td><td>Magazine updated; success message</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-16</td><td>Newspapers</td><td>Add a newspaper</td><td>Newspaper added; appears in table</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-17</td><td>Contact</td><td>Submit a support ticket</td><td>Ticket created with "Open" status</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-18</td><td>Contact</td><td>Submit ticket with empty fields</td><td>Validation errors for all fields</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-19</td><td>Dashboard</td><td>Verify resource counts</td><td>Correct counts displayed for all categories</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-20</td><td>Navigation</td><td>Navigate between all pages</td><td>Correct page loads; active link highlighted</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-21</td><td>Modal</td><td>Close modal via overlay click</td><td>Modal closes</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-22</td><td>Modal</td><td>Close modal via Escape key</td><td>Modal closes</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-23</td><td>Data</td><td>Data persistence across sessions</td><td>Data preserved after browser restart</td><td class="pass">Pass</td></tr>
+      <tr><td>TC-24</td><td>Books</td><td>View book details</td><td>Details modal with cover and metadata</td><td class="pass">Pass</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">7.3 Test Results</h2>
+
+  <p>All <strong>24 test cases</strong> were executed and passed successfully:</p>
+
+  <table>
+    <caption>Table 13: Test Results Summary</caption>
+    <thead><tr><th>Category</th><th>Total Tests</th><th>Passed</th><th>Failed</th><th>Pass Rate</th></tr></thead>
+    <tbody>
+      <tr><td>Book Management</td><td>11</td><td>11</td><td>0</td><td>100%</td></tr>
+      <tr><td>Student Management</td><td>2</td><td>2</td><td>0</td><td>100%</td></tr>
+      <tr><td>Librarian Management</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+      <tr><td>Magazine Management</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+      <tr><td>Newspaper Management</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+      <tr><td>Contact/Support</td><td>2</td><td>2</td><td>0</td><td>100%</td></tr>
+      <tr><td>Dashboard</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+      <tr><td>Navigation & UI</td><td>3</td><td>3</td><td>0</td><td>100%</td></tr>
+      <tr><td>Data Persistence</td><td>2</td><td>2</td><td>0</td><td>100%</td></tr>
+      <tr style="font-weight:bold; background:#e8f5e9;"><td>Total</td><td>24</td><td>24</td><td>0</td><td>100%</td></tr>
+    </tbody>
+  </table>
+
+
+  <!-- ==================== 8. RESULTS AND DISCUSSION ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title">8. Results and Discussion</h1>
+
+  <p>The Library Management System was successfully developed and tested, meeting all the objectives outlined in Section 2.3. Key results and observations include:</p>
+
+  <p><strong>1. Feature Completeness:</strong> The system provides comprehensive CRUD operations for all five resource categories (Books, Students, Librarians, Magazines, Newspapers), a complete book borrowing/return workflow, and an integrated support ticket system. The dashboard provides real-time visibility into resource counts.</p>
+
+  <p><strong>2. Performance:</strong> Since the application runs entirely on the client side, response times are near-instantaneous. localStorage read/write operations are synchronous and fast for the data volumes typical of small to medium-scale libraries (hundreds to low thousands of records).</p>
+
+  <p><strong>3. User Experience:</strong> The glassmorphic design with smooth animations, hover effects, and consistent visual language creates a modern, premium feel. Modal-based interactions keep users on the same page, reducing navigation overhead. Flash messages provide clear feedback for all operations.</p>
+
+  <p><strong>4. Code Architecture:</strong> The separation between the centralized data layer (<em>app.js</em>) and page-specific UI logic promotes maintainability. Common utilities (search, pagination, rendering) are shared across all modules, reducing code duplication.</p>
+
+  <p><strong>5. Zero Dependencies:</strong> The application has no external library or framework dependencies, resulting in fast load times (no large framework bundles), no vulnerability surface from third-party packages, easy deployment (just copy files to any web server or open locally), and long-term stability (no dependency deprecation concerns).</p>
+
+  <p><strong>6. Data Persistence:</strong> Browser localStorage proved effective for the target use case. Data persists across page reloads and browser restarts, providing a seamless user experience. The JSON serialization approach enables flexible schema management.</p>
+
+  <p><strong>7. Limitations Observed:</strong> localStorage is limited to ~5–10 MB per origin, which constrains scalability for very large libraries. Data is browser-specific and cannot be shared across devices or users. There is no authentication mechanism, meaning anyone with access to the browser can modify data.</p>
+
+
+  <!-- ==================== 9. CONCLUSION AND FUTURE WORK ==================== -->
+  <h1 class="section-title">9. Conclusion and Future Work</h1>
+
+  <h2 class="subsection-title">9.1 Conclusion</h2>
+
+  <p>This project successfully demonstrates the design and development of a fully functional Library Management System using vanilla web technologies. The system provides a comprehensive set of features for managing library resources — including books, students, librarians, magazines, and newspapers — along with a book borrowing/return workflow, real-time dashboard, search and pagination capabilities, and a contact support system.</p>
+
+  <p>The use of HTML5, CSS3, and JavaScript without any external frameworks or dependencies results in a lightweight, highly portable, and easy-to-deploy solution. The glassmorphic user interface design delivers a modern, visually appealing experience that enhances user engagement and productivity.</p>
+
+  <p>The project validates the feasibility of building practical, feature-rich management applications using only browser-native technologies, making it an ideal solution for small to medium-scale libraries in educational institutions that require a cost-effective and easy-to-maintain library management tool.</p>
+
+  <h2 class="subsection-title">9.2 Limitations</h2>
+
+  <ol>
+    <li><strong>Storage Constraints:</strong> localStorage is limited to approximately 5–10 MB per origin, making it unsuitable for libraries with tens of thousands of records.</li>
+    <li><strong>Single-User Architecture:</strong> The system does not support multi-user access, authentication, or role-based permissions.</li>
+    <li><strong>No Data Backup:</strong> There is no built-in mechanism for data export, import, or backup. Data loss can occur if browser storage is cleared.</li>
+    <li><strong>Browser Dependency:</strong> Data is tied to a specific browser on a specific device and cannot be accessed from other devices.</li>
+    <li><strong>No Fine/Penalty System:</strong> The system does not calculate overdue fines or enforce return deadlines.</li>
+  </ol>
+
+  <h2 class="subsection-title">9.3 Future Enhancements</h2>
+
+  <ol>
+    <li><strong>Backend Integration:</strong> Migrate the data layer to a server-side database (e.g., Node.js + MongoDB or Python + SQLite) to enable multi-user access and data sharing across devices.</li>
+    <li><strong>User Authentication:</strong> Implement login/registration with role-based access control (Admin, Librarian, Student roles).</li>
+    <li><strong>Fine Management:</strong> Add overdue fine calculation based on configurable due dates and daily penalty rates.</li>
+    <li><strong>Data Export/Import:</strong> Enable export of records to CSV/Excel format and import from existing datasets.</li>
+    <li><strong>Email Notifications:</strong> Integrate email alerts for borrow confirmations, return reminders, and overdue notices.</li>
+    <li><strong>Barcode/QR Code Integration:</strong> Add barcode scanning for quick book identification and borrowing.</li>
+    <li><strong>Advanced Reporting:</strong> Generate analytics dashboards with charts showing borrowing trends, popular books, and utilization statistics.</li>
+    <li><strong>Progressive Web App (PWA):</strong> Convert the application into a PWA with offline support, installability, and push notifications.</li>
+    <li><strong>Dark Mode:</strong> Implement a toggleable dark mode theme using CSS custom properties.</li>
+    <li><strong>Mobile Responsive Enhancement:</strong> Further optimize the layout for mobile devices with a hamburger menu navigation.</li>
+  </ol>
+
+
+  <!-- ==================== 10. REFERENCES ==================== -->
+  <div class="page-break"></div>
+  <h1 class="section-title">10. References</h1>
+
+  <div class="references">
+    <ol>
+      <li>Koha Library Software Community, "Koha: Open Source Integrated Library System," [Online]. Available: https://koha-community.org/. [Accessed: July 2026].</li>
+      <li>M. Breeding, "Library Technology Guides: Online Catalogs," <em>Library Technology Reports</em>, vol. 55, no. 3, pp. 1-40, 2019.</li>
+      <li>E. Scott, <em>SPA Design and Architecture: Understanding Single-Page Web Applications</em>. Manning Publications, 2015.</li>
+      <li>A. Osmani, "Progressive Web Apps," Google Developers, [Online]. Available: https://web.dev/progressive-web-apps/. [Accessed: July 2026].</li>
+      <li>W3C, "Web Storage (Second Edition)," W3C Recommendation, [Online]. Available: https://www.w3.org/TR/webstorage/. [Accessed: July 2026].</li>
+      <li>M. Malewicz, "Glassmorphism in User Interfaces," <em>UX Collective</em>, 2020. [Online]. Available: https://uxdesign.cc/glassmorphism-in-user-interfaces-1f39bb1308c9.</li>
+      <li>MDN Web Docs, "Web APIs — Window.localStorage," Mozilla Foundation, [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage. [Accessed: July 2026].</li>
+      <li>MDN Web Docs, "Canvas API," Mozilla Foundation, [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API. [Accessed: July 2026].</li>
+      <li>IEEE, "IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications," IEEE Computer Society, 1998.</li>
+      <li>R. S. Pressman, <em>Software Engineering: A Practitioner's Approach</em>, 9th ed. McGraw-Hill Education, 2019.</li>
+    </ol>
+  </div>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <div class="report-footer">
+    <strong>&copy; 2026 — Himanshu Kesarwani | Registration No: 23BCY100444</strong><br>
+    Library Management System — Project Report (IEEE Format)
+  </div>
+
+</body>
+</html>
