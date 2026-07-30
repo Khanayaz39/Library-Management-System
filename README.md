@@ -50,7 +50,7 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/HimanshuK21444/library-management-system.git
+git clone https://github.com/Khanayaz39/Library-Management-System.git
 
 # 2. Open in browser
 # Simply open index.html in your web browser.
@@ -87,6 +87,7 @@ Library Management System/
 <div align="center">
 
 **Mohd Ayaz Khan**
+---
 Registration Number: `23BCG10134`
 
 </div>
